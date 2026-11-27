@@ -138,14 +138,13 @@ m.expect(c3a, "Message six (msg +3)", ":six")
 m.not_expect(c3a, "Message seven (start)", ":seven")
 m.clearlog()
 print
-# -> we ask 7-3 so we should get 4/5/6
+# -> we ask 7-3 with limit 2, so we should get 5/6 (the limit counts from 7)
 criteria_start = "timestamp="+seven_time
 criteria_stop = "timestamp="+three_time
-m.send(c3a, "CHATHISTORY BETWEEN " + chan + " " + criteria_start + " " + criteria_stop + " 5")
-m.not_expect(c3a, "Message three (stop)", ":three")
-m.expect(c3a, "Message four (msg +1)", ":four")
-m.expect(c3a, "Message five (msg +2)", ":five")
-m.expect(c3a, "Message six (msg +3)", ":six")
+m.send(c3a, "CHATHISTORY BETWEEN " + chan + " " + criteria_start + " " + criteria_stop + " 2")
+m.not_expect(c3a, "Message four (beyond the limit)", ":four")
+m.expect(c3a, "Message five (msg -2)", ":five")
+m.expect(c3a, "Message six (msg -1)", ":six")
 m.not_expect(c3a, "Message seven (start)", ":seven")
 m.clearlog()
 print
